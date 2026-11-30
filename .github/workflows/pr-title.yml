@@ -22,4 +22,6 @@ jobs:
             chore
             ci
             build
+            style
+            revert
           requireScope: false

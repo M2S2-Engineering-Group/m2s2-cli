@@ -9,7 +9,18 @@ projects against), `m2s2-platform` (the main consumer of that design system), an
 `m2s2-cdk-constructs` (a separate CDK construct library, unrelated to this repo). Each repo stays
 independently versioned/cloneable with its own CI/CD and GitHub visibility; they're checked out
 together as git submodules of `m2s2-ecosystem` purely for side-by-side editing. Full cross-repo
-map: `~/projects/m2s2-ecosystem/CLAUDE.md`.
+map: `~/projects/m2s2-ecosystem/CLAUDE.md`. Commit messages follow the Conventional Commits spec
+documented in `m2s2-ecosystem/CLAUDE.md`.
+
+## Setup
+
+After cloning, run `git config core.hooksPath .githooks` once to enable the `commit-msg` and
+`pre-commit` (Rust `fmt`/`clippy`) hooks tracked in this repo's `.githooks/` — no Node/npm
+required. (In this particular local checkout, which is a submodule of `m2s2-ecosystem` with a
+relocated git directory, `core.hooksPath` is instead set directly on the submodule's own git
+config to an absolute path, since a relative value resolves against the current working
+directory at hook-run time, not the git directory — the plain relative form above is what a
+normal, non-submodule clone should use.)
 
 ## Session handoff — e2e hardening (in progress)
 
