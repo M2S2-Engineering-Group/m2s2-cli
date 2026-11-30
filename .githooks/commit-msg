@@ -1,0 +1,17 @@
+#!/bin/sh
+first_line=$(head -n1 "$1")
+
+case "$first_line" in
+  "Merge "*) exit 0 ;;
+  'Revert "'*) exit 0 ;;
+esac
+
+pattern='^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-z0-9/_-]+\))?!?: [a-z0-9].+$'
+
+if ! echo "$first_line" | grep -Eq "$pattern"; then
+  echo "Commit message does not follow Conventional Commits:" >&2
+  echo "  <type>(<scope>)?: <lowercase subject>" >&2
+  echo "  types: build chore ci docs feat fix perf refactor revert style test" >&2
+  echo "Got: $first_line" >&2
+  exit 1
+fi
