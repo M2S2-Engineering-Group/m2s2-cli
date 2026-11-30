@@ -2,6 +2,15 @@
 
 Project-specific notes for Claude Code sessions working on `m2s2-cli`.
 
+## M2S2 Ecosystem
+
+This repo is one piece of a larger set: `m2s2-design-system` (the UI library this CLI scaffolds
+projects against), `m2s2-platform` (the main consumer of that design system), and
+`m2s2-cdk-constructs` (a separate CDK construct library, unrelated to this repo). Each repo stays
+independently versioned/cloneable with its own CI/CD and GitHub visibility; they're checked out
+together as git submodules of `m2s2-ecosystem` purely for side-by-side editing. Full cross-repo
+map: `~/projects/m2s2-ecosystem/CLAUDE.md`.
+
 ## Session handoff — e2e hardening (in progress)
 
 Started because scaffolded projects had never actually been verified to build/lint/test/run —
