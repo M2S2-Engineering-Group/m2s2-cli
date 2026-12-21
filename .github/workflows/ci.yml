@@ -60,3 +60,29 @@ jobs:
           components: rustfmt
       - name: Format check
         run: cargo fmt --check
+
+  e2e:
+    name: e2e (representative subset)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run representative e2e scenarios
+        run: |
+          cargo test --test e2e \
+            new_react_frontend_e2e \
+            new_go_gin_backend_e2e \
+            new_node_express_backend_e2e \
+            new_python_fastapi_backend_e2e \
+            new_react_gin_fullstack_e2e \
+            -- --ignored --test-threads=1 --nocapture
