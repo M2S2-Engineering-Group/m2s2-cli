@@ -79,10 +79,10 @@ jobs:
           python-version: '3.12'
       - name: Run representative e2e scenarios
         run: |
-          cargo test --test e2e \
+          cargo test --test e2e -- \
             new_react_frontend_e2e \
             new_go_gin_backend_e2e \
             new_node_express_backend_e2e \
             new_python_fastapi_backend_e2e \
             new_react_gin_fullstack_e2e \
-            -- --ignored --test-threads=1 --nocapture
+            --ignored --test-threads=1 --nocapture
