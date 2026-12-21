@@ -1,0 +1,26 @@
+name: E2E Full Matrix
+
+on:
+  schedule:
+    - cron: '0 6 * * 0'  # weekly, Sunday 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  e2e-full:
+    name: e2e (full matrix)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run full e2e matrix
+        run: cargo test --test e2e -- --ignored --test-threads=1 --nocapture
