@@ -9,10 +9,14 @@ jobs:
   e2e-full:
     name: e2e (full matrix)
     runs-on: ubuntu-22.04
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

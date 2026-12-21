@@ -64,10 +64,14 @@ jobs:
   e2e:
     name: e2e (representative subset)
     runs-on: ubuntu-22.04
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
